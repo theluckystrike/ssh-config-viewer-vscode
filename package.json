@@ -1,0 +1,328 @@
+{
+  "name": "zovo-ssh-config-viewer",
+  "displayName": "SSH Config & Host Viewer",
+  "description": "Inspect ssh_config and *.sshconfig files in VS Code: host alias table, ProxyJump hop graph, port forwards and security checks, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/ssh-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/ssh-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/ssh-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "ssh",
+    "ssh-config",
+    "openssh",
+    "proxyjump",
+    "bastion",
+    "security",
+    "devops",
+    "infrastructure"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-ssh.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-ssh.viewer",
+        "displayName": "SSH Config & Host Viewer",
+        "selector": [
+          {
+            "filenamePattern": "ssh_config"
+          },
+          {
+            "filenamePattern": "*.sshconfig"
+          },
+          {
+            "filenamePattern": "*.ssh.conf"
+          },
+          {
+            "filenamePattern": "sshd_config"
+          },
+          {
+            "filenamePattern": "*.sshd_config"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSsh.openWith",
+        "title": "Open in SSH Config & Host Viewer",
+        "category": "SSH Config & Host Viewer",
+        "icon": "$(server)"
+      },
+      {
+        "command": "zovoSsh.openUserConfig",
+        "title": "Inspect ~/.ssh/config",
+        "category": "SSH Config & Host Viewer"
+      },
+      {
+        "command": "zovoSsh.openSample",
+        "title": "Open the Sample SSH Config",
+        "category": "SSH Config & Host Viewer"
+      },
+      {
+        "command": "zovoSsh.openWalkthrough",
+        "title": "Get Started",
+        "category": "SSH Config & Host Viewer"
+      },
+      {
+        "command": "zovoSsh.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "SSH Config & Host Viewer"
+      },
+      {
+        "command": "zovoSsh.supportDeveloper",
+        "title": "Support the developer",
+        "category": "SSH Config & Host Viewer"
+      },
+      {
+        "command": "zovoSsh.auditSecurity",
+        "title": "Audit SSH security and jump hosts (Pro, 1 free try)",
+        "category": "SSH Config & Host Viewer"
+      },
+      {
+        "command": "zovoSsh.diffConfigs",
+        "title": "Compare two SSH config files (Pro, 1 free try)",
+        "category": "SSH Config & Host Viewer"
+      },
+      {
+        "command": "zovoSsh.exportHostInventory",
+        "title": "Export SSH host and bastion map (Pro, 1 free try)",
+        "category": "SSH Config & Host Viewer"
+      },
+      {
+        "command": "zovoSsh.zovoPro.auditSecurity",
+        "title": "Zovo Pro: Audit SSH security and jump hosts"
+      },
+      {
+        "command": "zovoSsh.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two SSH config files"
+      },
+      {
+        "command": "zovoSsh.zovoPro.exportHostInventory",
+        "title": "Zovo Pro: Export SSH host and bastion map"
+      },
+      {
+        "command": "zovoSsh.zovoTitle.auditSecurity",
+        "title": "Zovo Pro: Audit SSH security and jump hosts"
+      },
+      {
+        "command": "zovoSsh.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two SSH config files"
+      },
+      {
+        "command": "zovoSsh.zovoTitle.exportHostInventory",
+        "title": "Zovo Pro: Export SSH host and bastion map"
+      },
+      {
+        "command": "zovoSsh.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSsh.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSsh.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSsh.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSsh.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSsh.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSsh.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSsh.zovoTitle.auditSecurity",
+          "when": "activeCustomEditorId == 'zovo-ssh.viewer' && config.zovoSsh.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSsh.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-ssh.viewer' && config.zovoSsh.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSsh.zovoTitle.exportHostInventory",
+          "when": "activeCustomEditorId == 'zovo-ssh.viewer' && config.zovoSsh.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSsh.openWith",
+          "when": "resourceFilename =~ /(^(ssh_config|sshd_config)$|\\.(sshconfig|ssh\\.conf|sshd_config)$)/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSsh.zovoPro.auditSecurity",
+          "when": "resourceFilename =~ /(^(ssh_config|sshd_config)$|\\.(sshconfig|ssh\\.conf|sshd_config)$)/i && !explorerResourceIsFolder && config.zovoSsh.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSsh.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /(^(ssh_config|sshd_config)$|\\.(sshconfig|ssh\\.conf|sshd_config)$)/i && !explorerResourceIsFolder && config.zovoSsh.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSsh.zovoPro.exportHostInventory",
+          "when": "resourceFilename =~ /(^(ssh_config|sshd_config)$|\\.(sshconfig|ssh\\.conf|sshd_config)$)/i && !explorerResourceIsFolder && config.zovoSsh.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoSsh.auditSecurity",
+          "when": "config.zovoSsh.showProTools"
+        },
+        {
+          "command": "zovoSsh.diffConfigs",
+          "when": "config.zovoSsh.showProTools"
+        },
+        {
+          "command": "zovoSsh.exportHostInventory",
+          "when": "config.zovoSsh.showProTools"
+        },
+        {
+          "command": "zovoSsh.zovoPro.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoSsh.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSsh.zovoPro.exportHostInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoSsh.zovoTitle.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoSsh.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSsh.zovoTitle.exportHostInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SSH Config & Host Viewer",
+      "properties": {
+        "zovoSsh.maxFileMB": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Files up to this size open in SSH Config & Host Viewer."
+        },
+        "zovoSsh.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Host blocks shown on one page of the host table."
+        },
+        "zovoSsh.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and host inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSsh.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 SSH config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSsh.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.sshview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSsh.start",
+        "title": "Get started with SSH Config & Host Viewer",
+        "description": "Inspect ssh_config, *.sshconfig, *.ssh.conf and ~/.ssh/config files in VS Code: host alias table, ProxyJump hop graph and security findings, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an SSH config file",
+            "description": "Click any ssh_config, *.sshconfig or *.ssh.conf file in the Explorer, or run Inspect ~/.ssh/config.\n[Open the sample SSH config](command:zovoSsh.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An SSH config open in the viewer showing host aliases, ProxyJump bastion hops, port forwards and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoSsh.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

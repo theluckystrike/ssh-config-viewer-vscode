@@ -1,0 +1,42 @@
+# Production & staging OpenSSH client config sample
+
+Host bastion-prod
+  HostName 203.0.113.10
+  User ops
+  Port 2222
+  IdentityFile ~/.ssh/id_ed25519_prod
+  IdentitiesOnly yes
+  ServerAliveInterval 60
+
+Host app-prod-1
+  HostName 10.20.1.15
+  User deploy
+  ProxyJump bastion-prod
+  IdentityFile ~/.ssh/id_ed25519_prod
+  IdentitiesOnly yes
+
+Host db-tunnel
+  HostName 10.20.2.40
+  User dbadmin
+  ProxyJump app-prod-1
+  LocalForward 127.0.0.1:5432 10.20.2.40:5432
+  IdentityFile ~/.ssh/id_ed25519_db
+
+Host socks-gw
+  HostName 10.20.1.8
+  User ops
+  ProxyJump bastion-prod
+  DynamicForward 127.0.0.1:1080
+  RemoteForward 8080 localhost:3000
+
+Host legacy-box
+  HostName 198.51.100.42
+  User root
+  StrictHostKeyChecking no
+  UserKnownHostsFile /dev/null
+  ForwardAgent yes
+
+Host *
+  User root
+  ForwardAgent yes
+  ServerAliveCountMax 3
